@@ -44,9 +44,26 @@
         </div>
       </div>
 
+      <div class="project-filter-bar reveal" role="tablist" :aria-label="language === 'en' ? 'Project categories' : 'تصنيفات المشاريع'">
+        <button
+          v-for="filter in filters"
+          :key="filter.id"
+          type="button"
+          class="project-filter"
+          :class="{ active: activeFilter === filter.id }"
+          :style="{ '--filter-accent': filter.accent }"
+          role="tab"
+          :aria-selected="activeFilter === filter.id"
+          @click="activeFilter = filter.id"
+        >
+          <span aria-hidden="true">{{ filter.icon }}</span>
+          {{ text(filter.label) }}
+        </button>
+      </div>
+
       <div class="projects-grid">
         <article
-          v-for="project in projects"
+          v-for="project in filteredProjects"
           :key="project.title.en"
           class="prod-card project-card reveal"
           :style="{ '--project-accent': project.accent }"
@@ -88,12 +105,13 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 
 const { language } = useLanguage()
 
 const text = (value) => value[language.value] || value.en
+const activeFilter = ref('all')
 
 const signals = computed(() => [
   {
@@ -122,8 +140,48 @@ const signals = computed(() => [
   }
 ])
 
+const filters = computed(() => [
+  {
+    id: 'all',
+    icon: '✦',
+    accent: '#2D4CC8',
+    label: { en: 'All Systems', ar: 'كل الأنظمة' }
+  },
+  {
+    id: 'open-source',
+    icon: '⚖️',
+    accent: '#2D4CC8',
+    label: { en: 'Open Source', ar: 'مصدر مفتوح' }
+  },
+  {
+    id: 'ai',
+    icon: '🤖',
+    accent: '#6F42C1',
+    label: { en: 'AI', ar: 'الذكاء' }
+  },
+  {
+    id: 'saas',
+    icon: '☁️',
+    accent: '#0B8F6A',
+    label: { en: 'SaaS', ar: 'SaaS' }
+  },
+  {
+    id: 'operations',
+    icon: '📱',
+    accent: '#E07A3A',
+    label: { en: 'Ops', ar: 'عمليات' }
+  },
+  {
+    id: 'web',
+    icon: '🌐',
+    accent: '#0B5FFF',
+    label: { en: 'Web', ar: 'ويب' }
+  }
+])
+
 const projects = computed(() => [
   {
+    group: 'open-source',
     icon: '⚖️',
     code: 'OSS',
     accent: '#2D4CC8',
@@ -155,6 +213,7 @@ const projects = computed(() => [
     ]
   },
   {
+    group: 'ai',
     icon: '🤖',
     code: 'AI',
     accent: '#6F42C1',
@@ -182,6 +241,7 @@ const projects = computed(() => [
     ]
   },
   {
+    group: 'saas',
     icon: '☁️',
     code: 'API',
     accent: '#0B8F6A',
@@ -204,6 +264,7 @@ const projects = computed(() => [
     ]
   },
   {
+    group: 'operations',
     icon: '📱',
     code: 'OPS',
     accent: '#E07A3A',
@@ -226,6 +287,7 @@ const projects = computed(() => [
     ]
   },
   {
+    group: 'web',
     icon: '🌐',
     code: 'WEB',
     accent: '#0B5FFF',
@@ -248,6 +310,7 @@ const projects = computed(() => [
     ]
   },
   {
+    group: 'ai',
     icon: '🛠️',
     code: 'DEV',
     accent: '#10AB7C',
@@ -279,4 +342,9 @@ const projects = computed(() => [
     ]
   }
 ])
+
+const filteredProjects = computed(() => {
+  if (activeFilter.value === 'all') return projects.value
+  return projects.value.filter((project) => project.group === activeFilter.value)
+})
 </script>

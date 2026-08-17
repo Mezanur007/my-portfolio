@@ -495,6 +495,28 @@ h1.hero-name .line2 { color: var(--primary); display: block; }
   display: block; font-size: .84rem; line-height: 1.35;
   color: var(--text); font-weight: 800;
 }
+.project-filter-bar {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 0 0 28px; padding: 10px;
+  background: var(--bg); box-shadow: var(--neu-in-sm);
+  border-radius: var(--r-lg);
+}
+.project-filter {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  border: none; border-radius: var(--r-sm);
+  background: var(--bg); box-shadow: var(--neu-sm);
+  color: var(--text-muted); cursor: none;
+  font-family: var(--orb); font-size: .58rem; letter-spacing: 1.4px;
+  text-transform: uppercase; font-weight: 900;
+  transition: box-shadow .2s, color .2s, transform .18s;
+}
+.project-filter:hover { color: var(--filter-accent); transform: translateY(-1px); }
+.project-filter.active {
+  color: var(--filter-accent);
+  box-shadow: var(--neu-in);
+  background: color-mix(in srgb, var(--filter-accent) 7%, var(--bg));
+}
 .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
 .project-card {
   background:
@@ -863,6 +885,7 @@ html.rtl .p-type::before { order: 2; }
 html.rtl .project-console { grid-template-columns: auto 1fr; }
 html.rtl .console-stack { order: -1; }
 html.rtl .project-signal { flex-direction: row-reverse; }
+html.rtl .project-filter-bar { justify-content: flex-end; }
 html.rtl .project-card::after { transform-origin: right; }
 html.rtl .project-top { flex-direction: row-reverse; }
 html.rtl .project-head { flex-direction: row-reverse; }
@@ -920,6 +943,7 @@ html.dark.rtl .ms.active, html.dark.rtl .ms:hover { border-right-color: var(--pr
   .project-console { padding: 28px 22px; }
   .console-stack { grid-template-columns: repeat(2,1fr); }
   .project-signal-grid { grid-template-columns: 1fr; margin-top: -24px; }
+  .project-filter { flex: 1 1 calc(50% - 10px); }
   .project-head { flex-direction: column; align-items: flex-start; }
   html.rtl .project-head { align-items: flex-end; }
   .game-modal { padding: 32px 24px; }
