@@ -1,7 +1,9 @@
 <template>
   <footer id="contact" class="contact">
-    <div class="wrap">
-      <h2>{{ ui.headings.contact[language] }}</h2>
+    <CircuitCanvas />
+    <div class="wrap contact-in">
+      <p class="prompt" dir="ltr">$ ./connect --with maruf<i class="caret"></i></p>
+      <h2 class="grad">{{ ui.headings.contact[language] }}</h2>
       <p class="lead">{{ ui.contactText[language] }}</p>
       <a class="mail" :href="'mailto:' + links.email"><bdi>{{ links.email }}</bdi></a>
       <div class="actions">
@@ -18,6 +20,7 @@
 <script setup>
 import { useLanguage } from '../composables/useLanguage'
 import { ui, links, cv } from '../content/profile.js'
+import CircuitCanvas from './CircuitCanvas.vue'
 
 const { language } = useLanguage()
 const year = new Date().getFullYear()

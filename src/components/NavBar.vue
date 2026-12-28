@@ -9,6 +9,7 @@
         <a v-for="(label, id) in ui.nav" :key="id" :href="'#' + id" @click="open = false">{{ label[language] }}</a>
       </nav>
       <div class="nav-tools">
+        <button type="button" class="tool kbd" :aria-label="tech.command[language]" @click="$emit('command')"><kbd dir="ltr">⌘K</kbd></button>
         <button type="button" class="tool" :lang="language === 'en' ? 'ar' : 'en'" @click="setLanguage(language === 'en' ? 'ar' : 'en')">
           {{ ui.otherLang[language] }}
         </button>
@@ -28,9 +29,10 @@
 import { ref } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 import { useTheme } from '../composables/useTheme'
-import { ui } from '../content/profile.js'
+import { ui, tech } from '../content/profile.js'
 
 const { language, setLanguage } = useLanguage()
 const { isDark, toggleTheme } = useTheme()
 const open = ref(false)
+defineEmits(['command'])
 </script>

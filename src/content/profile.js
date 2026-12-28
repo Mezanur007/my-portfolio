@@ -210,3 +210,20 @@ export function period(job, lang) {
     .format(new Date(`${ym}-15`))
   return `${fmt(job.from)} – ${job.to ? fmt(job.to) : ui.present[lang]}`
 }
+
+// The layers shown in the 3D system stack, top to bottom.
+export const stack = [
+  { id: 'ui', name: t('Interfaces', 'الواجهات'), text: t('Web apps, mobile apps and dashboards in Arabic and English', 'تطبيقات ويب وجوال ولوحات تحكم بالعربية والإنجليزية'), tech: ['Vue', 'Next.js', 'React Native', 'TypeScript'] },
+  { id: 'ai', name: t('AI and agents', 'الذكاء الاصطناعي والوكلاء'), text: t('Voice agents and assistants that do a job inside the workflow, with a person in control', 'وكلاء صوتيون ومساعدات تنجز عملًا داخل سير العمل، والقرار يبقى للإنسان'), tech: ['Voice agents', 'LLM APIs', 'Automation', 'Python'] },
+  { id: 'api', name: t('Services and APIs', 'الخدمات وواجهات البرمجة'), text: t('Multi-tenant services, roles and permissions, integrations and Saudi e-invoicing', 'خدمات متعددة المستأجرين وصلاحيات وتكاملات والفوترة الإلكترونية السعودية'), tech: ['Laravel', 'NestJS', 'Frappe', 'ZATCA'] },
+  { id: 'data', name: t('Data', 'البيانات'), text: t('Clean data models, tenant isolation, reporting and backups that are tested', 'نماذج بيانات واضحة وعزل بين العملاء وتقارير ونسخ احتياطية مختبرة'), tech: ['PostgreSQL', 'MySQL', 'Reporting', 'Backups'] },
+  { id: 'infra', name: t('Infrastructure and security', 'البنية التحتية والأمن'), text: t('Automated deployment, monitoring, access control and network security', 'نشر آلي ومراقبة وتحكم في الوصول وأمن الشبكات'), tech: ['Docker', 'CI/CD', 'Linux', 'Network security'] },
+]
+
+export const tech = {
+  stackTitle: t('How I build', 'كيف أبني'),
+  stackHint: t('Pick a layer', 'اختر طبقة'),
+  terminalHint: t('Type a command, or tap one', 'اكتب أمرًا أو اضغط على أحدها'),
+  command: t('Search or jump to', 'ابحث أو انتقل'),
+  repo: t('Repository', 'المستودع'),
+}
