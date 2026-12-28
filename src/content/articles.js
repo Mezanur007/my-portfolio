@@ -102,6 +102,252 @@ const published = [
       ],
     },
   },
+  {
+    "section": "case-studies",
+    "slug": "seer-crm",
+    "draft": false,
+    "date": "2026-12-28",
+    "title": {
+      "en": "SEER: one set of customers for the whole company",
+      "ar": "SEER: سجل عملاء واحد للشركة كلها"
+    },
+    "summary": {
+      "en": "A CRM with invoicing, HR and projects for companies in Saudi Arabia, and what watching people use it changed",
+      "ar": "نظام CRM مع الفواتير والموارد البشرية والمشاريع للشركات في السعودية، وما غيّرته مشاهدة المستخدمين"
+    },
+    "body": {
+      "en": [
+        {
+          "h": "The problem"
+        },
+        "A customer rarely stays in one department. An enquiry becomes a follow-up call, then an offer, an invoice, a project and a support request. When each step lives in a different tool or spreadsheet, details get typed again and things get missed.",
+        {
+          "h": "What we built"
+        },
+        "SEER keeps one record of the customer and lets each team work from it:",
+        {
+          "list": [
+            "Leads in a four-stage pipeline: New, Contacted, Opportunity and Closed",
+            "Offers, quotations and VAT invoices, in Arabic and English",
+            "Projects, tasks and numbered support tickets",
+            "HR and payroll, with alerts before an Iqama or other document expires"
+          ]
+        },
+        {
+          "h": "Decisions that matter"
+        },
+        {
+          "list": [
+            "Each company has its own database and its own address, so one company cannot open another’s data",
+            "Roles decide, screen by screen, who can view, add, edit or delete",
+            "Each person chooses Arabic or English",
+            "It runs in the browser on a computer, tablet or phone"
+          ]
+        },
+        {
+          "h": "What we got wrong"
+        },
+        "When we watched people use SEER for their daily work, everyday tasks took too many steps. You do not see that in a meeting. You see it when you sit next to someone and watch.",
+        {
+          "h": "What we changed"
+        },
+        "We now sit with the users before we write the requirements."
+      ],
+      "ar": [
+        {
+          "h": "المشكلة"
+        },
+        "نادرًا ما يبقى العميل في قسم واحد. الاستفسار يصبح مكالمة متابعة، ثم عرض سعر، ففاتورة، فمشروعًا، فطلب دعم. وحين تعيش كل خطوة في أداة أو جدول مختلف تُكتب البيانات من جديد وتضيع التفاصيل",
+        {
+          "h": "ما بنيناه"
+        },
+        "يحتفظ SEER بسجل واحد للعميل ويعمل عليه كل فريق:",
+        {
+          "list": [
+            "عملاء محتملون في أربع مراحل: جديد، تم التواصل، فرصة، مغلق",
+            "عروض الأسعار وفواتير ضريبة القيمة المضافة بالعربية والإنجليزية",
+            "المشاريع والمهام وتذاكر الدعم المرقمة",
+            "الموارد البشرية والرواتب، مع تنبيهات قبل انتهاء الإقامة أو أي وثيقة"
+          ]
+        },
+        {
+          "h": "قرارات مهمة"
+        },
+        {
+          "list": [
+            "لكل شركة قاعدة بيانات وعنوان خاص، فلا تستطيع شركة فتح بيانات أخرى",
+            "الأدوار تحدد شاشة بشاشة من يعرض ويضيف ويعدل ويحذف",
+            "كل مستخدم يختار العربية أو الإنجليزية",
+            "يعمل من المتصفح على الحاسوب واللوحي والجوال"
+          ]
+        },
+        {
+          "h": "أين أخطأنا"
+        },
+        "حين شاهدنا الناس يستخدمون SEER في عملهم اليومي وجدنا المهام المعتادة تحتاج خطوات كثيرة. لا يظهر هذا في الاجتماعات، بل حين تجلس بجانب المستخدم وتراقب",
+        {
+          "h": "ما الذي غيّرناه"
+        },
+        "صرنا نجلس مع المستخدمين قبل أن نكتب المتطلبات"
+      ]
+    }
+  },
+  {
+    "section": "case-studies",
+    "slug": "bitex-erp",
+    "draft": false,
+    "date": "2026-12-28",
+    "title": {
+      "en": "BITEX: one system from sales order to financial entry",
+      "ar": "BITEX: نظام واحد من أمر البيع إلى القيد المالي"
+    },
+    "summary": {
+      "en": "An ERP with accounting, stock, purchasing, manufacturing, HR and Saudi e-invoicing workflows",
+      "ar": "نظام ERP للمحاسبة والمخزون والمشتريات والتصنيع والموارد البشرية ومسارات الفوترة الإلكترونية السعودية"
+    },
+    "body": {
+      "en": [
+        {
+          "h": "The problem"
+        },
+        "Many companies run sales, stock and accounting in separate tools. The same order is entered more than once, the numbers do not match, and a manager waits for someone to put a report together.",
+        {
+          "h": "What we built"
+        },
+        "BITEX connects the departments on one data core, so a saved transaction is available to the people and reports that depend on it:",
+        {
+          "list": [
+            "Accounting and finance, sales, purchasing and inventory",
+            "Manufacturing, projects, quality and assets",
+            "HR and payroll, point of sale and CRM",
+            "Saudi e-invoicing workflows"
+          ]
+        },
+        {
+          "h": "Decisions that matter"
+        },
+        {
+          "list": [
+            "Approval steps follow each company’s policy, by role and amount",
+            "Forms, fields, reports and dashboards can be configured without breaking the core data",
+            "Arabic and English, with several companies and currencies",
+            "An audit trail shows who did what"
+          ]
+        },
+        {
+          "h": "Moving to it"
+        },
+        "Data from spreadsheets or another system is mapped, cleaned, imported and checked against an agreed plan. That step deserves as much care as the software itself."
+      ],
+      "ar": [
+        {
+          "h": "المشكلة"
+        },
+        "تدير شركات كثيرة المبيعات والمخزون والمحاسبة بأدوات منفصلة، فيُدخل الطلب أكثر من مرة، ولا تتطابق الأرقام، وينتظر المدير من يجمع له التقرير",
+        {
+          "h": "ما بنيناه"
+        },
+        "يربط BITEX الأقسام على قاعدة بيانات واحدة، فتصبح كل عملية محفوظة متاحة لمن يعتمد عليها من أشخاص وتقارير:",
+        {
+          "list": [
+            "المحاسبة والمالية والمبيعات والمشتريات والمخزون",
+            "التصنيع والمشاريع والجودة والأصول",
+            "الموارد البشرية والرواتب ونقاط البيع وCRM",
+            "مسارات الفوترة الإلكترونية السعودية"
+          ]
+        },
+        {
+          "h": "قرارات مهمة"
+        },
+        {
+          "list": [
+            "خطوات الموافقة تتبع سياسة كل شركة حسب الدور والمبلغ",
+            "يمكن ضبط النماذج والحقول والتقارير ولوحات المتابعة دون المساس بالبيانات الأساسية",
+            "العربية والإنجليزية، مع تعدد الشركات والعملات",
+            "سجل تدقيق يوضح من فعل ماذا"
+          ]
+        },
+        {
+          "h": "الانتقال إليه"
+        },
+        "تُطابق البيانات القادمة من الجداول أو من نظام آخر وتُنظف وتُستورد وتُراجع وفق خطة متفق عليها. وهذه الخطوة تستحق العناية التي يستحقها النظام نفسه"
+      ]
+    }
+  },
+  {
+    "section": "case-studies",
+    "slug": "seller-sa",
+    "draft": false,
+    "date": "2026-12-28",
+    "title": {
+      "en": "Seller SA: a café’s own ordering channel",
+      "ar": "Seller SA: قناة طلبات خاصة بالمقهى"
+    },
+    "summary": {
+      "en": "Website, app, counter and delivery orders run from one dashboard, with no commission per order",
+      "ar": "طلبات الموقع والتطبيق والكاشير والتوصيل من لوحة واحدة، دون عمولة على الطلب"
+    },
+    "body": {
+      "en": [
+        {
+          "h": "The problem"
+        },
+        "Delivery apps take a share of every order and keep the relationship with the customer. A café that also sells at the counter can end up with several screens and several sets of numbers.",
+        {
+          "h": "What we built"
+        },
+        "Seller SA gives a café its own branded channel, with one menu and one queue:",
+        {
+          "list": [
+            "Website and customer app for delivery, pickup and curbside orders",
+            "Cashier screen, kitchen display and a driver app",
+            "Loyalty rewards, coffee passes and subscriptions",
+            "One dashboard for sales, branches, products and customers"
+          ]
+        },
+        {
+          "h": "Decisions that matter"
+        },
+        {
+          "list": [
+            "A fixed monthly plan instead of a commission on each order",
+            "The café’s name and colours, and the café owns its customer list",
+            "Arabic and English, with full right-to-left layout",
+            "Local payments and e-invoicing built in"
+          ]
+        }
+      ],
+      "ar": [
+        {
+          "h": "المشكلة"
+        },
+        "تأخذ تطبيقات التوصيل حصة من كل طلب وتحتفظ بالعلاقة مع العميل. والمقهى الذي يبيع أيضًا عند الكاشير قد يجد نفسه أمام عدة شاشات وعدة أرقام",
+        {
+          "h": "ما بنيناه"
+        },
+        "يمنح Seller SA المقهى قناة خاصة بعلامته، بقائمة واحدة وطابور طلبات واحد:",
+        {
+          "list": [
+            "موقع وتطبيق للعملاء للتوصيل والاستلام والاستلام من السيارة",
+            "شاشة كاشير وشاشة مطبخ وتطبيق للسائق",
+            "مكافآت الولاء وباقات القهوة والاشتراكات",
+            "لوحة واحدة للمبيعات والفروع والمنتجات والعملاء"
+          ]
+        },
+        {
+          "h": "قرارات مهمة"
+        },
+        {
+          "list": [
+            "اشتراك شهري ثابت بدل العمولة على كل طلب",
+            "اسم المقهى وألوانه، وقائمة العملاء ملكه",
+            "العربية والإنجليزية، مع دعم كامل للكتابة من اليمين",
+            "وسائل الدفع المحلية والفوترة الإلكترونية ضمن النظام"
+          ]
+        }
+      ]
+    }
+  },
 ]
 
 // Unpublished work lives in drafts.local.json, which git ignores (this repository is public).
