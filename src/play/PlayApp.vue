@@ -2,7 +2,7 @@
   <GameModal ref="ticTacToe" />
   <TugOfWarGame ref="tugOfWar" />
   <header class="play-head">
-    <a href="/">{{ language === 'en' ? 'Back to portfolio' : 'العودة إلى الموقع' }}</a>
+    <a :href="language === 'ar' ? '/ar' : '/'">{{ language === 'en' ? 'Back to portfolio' : 'العودة إلى الموقع' }}</a>
     <div>
       <button type="button" @click="setLanguage(language === 'en' ? 'ar' : 'en')">{{ language === 'en' ? 'العربية' : 'English' }}</button>
       <button v-for="e in extras" :key="e.id" type="button" :aria-pressed="!!shown[e.id]" @click="shown[e.id] = !shown[e.id]">{{ e[language] }}</button>

@@ -227,3 +227,18 @@ export const tech = {
   command: t('Search or jump to', 'ابحث أو انتقل'),
   repo: t('Repository', 'المستودع'),
 }
+
+// Page titles and descriptions for search engines and link previews.
+export const site = 'https://maruf.b-it.co'
+export const seo = {
+  en: {
+    path: '/',
+    title: 'Mezanur Rahman Maruf | CTO in Riyadh · AI, ERP and SaaS',
+    description: 'Mezanur Maruf is Co-Founder and CTO of BI Technology in Riyadh, building ERP, CRM, SaaS and AI software: BITEX, SEER and Seller SA.',
+  },
+  ar: {
+    path: '/ar',
+    title: 'ميزانور معروف | المدير التقني في الرياض · الذكاء الاصطناعي وERP',
+    description: 'ميزانور معروف، الشريك المؤسس والمدير التقني في B-IT بالرياض. يبني أنظمة ERP وCRM ومنصات SaaS وحلول الذكاء الاصطناعي: BITEX وSEER وSeller SA',
+  },
+}

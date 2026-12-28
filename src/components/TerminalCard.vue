@@ -41,7 +41,7 @@ function run(raw) {
   if (c === 'play') { location.href = '/play'; return }
   const result = Object.hasOwn(commands, c) ? commands[c]() : [`command not found: ${c} (try help)`]
   lines.value.push({ cmd: c }, ...result.map(o => ({ out: o })))
-  nextTick(() => { out.value.scrollTop = out.value.scrollHeight })
+  nextTick(() => { if (out.value) out.value.scrollTop = out.value.scrollHeight })
 }
 
 watch(language, () => { lines.value = []; run('whoami') }, { immediate: true })

@@ -14,6 +14,9 @@ Personal portfolio of Mezanur Maruf, live at maruf.b-it.co. Vue 3 + Vite, no rou
 - `public/`: favicon set, share image `og.jpg`, photo and screenshots in `img/`, CV PDF
 - `cv/cv.html`: source of the public CV; print to `public/Mezanur-Maruf-CV.pdf` with headless Chrome
 
+## SEO
+`npm run build` also prerenders `/` (English) and `/ar` (Arabic) and writes `sitemap.xml` (`scripts/prerender.mjs`). Titles and descriptions are `seo` in `profile.js`. Code used by components must not touch `window` or `document` during render.
+
 ## Content rules
 - Name own products only; describe client work without client names
 - Never name SmartCordinator

@@ -12,16 +12,19 @@
         <a class="btn" :href="links.company" target="_blank" rel="noopener">b-it.co</a>
         <a class="btn primary" :href="cv" download>{{ ui.downloadCv[language] }}</a>
       </div>
-      <p class="foot"><span>© {{ year }} {{ ui.name[language] }}</span><a href="/play">{{ ui.play[language] }}</a></p>
+      <p class="foot"><span>© {{ year }} {{ ui.name[language] }}</span><a :href="other.path" :hreflang="otherLang" :lang="otherLang">{{ otherLang === 'ar' ? 'العربية' : 'English' }}</a><a href="/play">{{ ui.play[language] }}</a></p>
     </div>
   </footer>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
-import { ui, links, cv } from '../content/profile.js'
+import { ui, links, cv, seo } from '../content/profile.js'
 import CircuitCanvas from './CircuitCanvas.vue'
 
 const { language } = useLanguage()
+const otherLang = computed(() => (language.value === 'ar' ? 'en' : 'ar'))
+const other = computed(() => seo[otherLang.value])
 const year = new Date().getFullYear()
 </script>

@@ -236,7 +236,8 @@ html[lang='ar'] .contact h2 { letter-spacing: 0; }
 .mail { display: inline-block; margin-top: 26px; font: 500 clamp(1.2rem, 4vw, 2rem) var(--mono); text-underline-offset: 6px; }
 .caret { display: inline-block; width: 8px; height: 1em; margin-inline-start: 6px; vertical-align: text-bottom; background: var(--teal); animation: blink 1s steps(2) infinite; }
 @keyframes blink { to { opacity: 0; } }
-.foot { display: flex; justify-content: space-between; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.foot span { margin-inline-end: auto; }
 .foot a { color: var(--muted); }
 
 /* command menu */
