@@ -64,7 +64,8 @@ html[lang='ar'] .hero h1 { letter-spacing: 0; }
 .lead + .lead { margin-top: 16px; }
 
 .figures { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 40px; margin-top: 32px; }
-.figures div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 8px; }
+.figures dl { display: contents; }
+.figures dl div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 8px; }
 .figures dd { font-size: 2rem; font-weight: 700; color: var(--accent); }
 .figures dt, .figures p { color: var(--muted); }
 

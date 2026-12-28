@@ -3,13 +3,15 @@
     <h2>{{ ui.headings.about[language] }}</h2>
     <div>
       <p v-for="p in about" :key="p.en" class="lead">{{ p[language] }}</p>
-      <dl class="figures">
+      <div class="figures">
+      <dl>
         <div v-for="f in company.figures" :key="f.value">
           <dt>{{ f.label[language] }}</dt>
           <dd><bdi>{{ f.value }}</bdi></dd>
         </div>
-        <p>{{ company.label[language] }}</p>
       </dl>
+        <p>{{ company.label[language] }}</p>
+      </div>
     </div>
   </section>
 </template>

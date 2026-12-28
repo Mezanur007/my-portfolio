@@ -1,7 +1,7 @@
 <template>
   <header class="nav">
     <div class="wrap nav-row">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" :aria-label="ui.name[language]">
         <img src="/favicon.svg" alt="" width="32" height="32">
         <span>{{ ui.name[language] }}</span>
       </a>
