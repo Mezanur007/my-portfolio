@@ -3,7 +3,7 @@
     <div class="inner">
       <div class="games-grid">
         <!-- TIC-TAC-TOE -->
-        <div class="play-card reveal">
+        <div class="play-card">
           <div class="play-label">{{ language === 'en' ? '// GAME 01' : '// لعبة 01' }}</div>
           <button class="play-btn" @click="$emit('open-game')">
             <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
@@ -13,7 +13,7 @@
         </div>
 
         <!-- TUG OF WAR -->
-        <div class="play-card reveal">
+        <div class="play-card">
           <div class="play-label">{{ language === 'en' ? '// GAME 02' : '// لعبة 02' }}</div>
           <button class="play-btn tug-btn" @click="$emit('open-tug-of-war')">
             <svg viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="12" r="3" fill="currentColor"/><circle cx="20" cy="12" r="3" fill="currentColor"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="3"/></svg>
@@ -60,20 +60,11 @@ defineEmits(['open-game', 'open-tug-of-war'])
   justify-content: center;
   gap: 20px;
   padding: 40px 30px;
-  border: 2px solid transparent;
+  border: 2px solid var(--orange);
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(10, 14, 39, 0.5), rgba(26, 31, 58, 0.5));
-  transition: all 0.4s ease;
+  background: #12162b;
+  transition: transform 0.2s ease, border-color 0.2s ease;
   cursor: pointer;
-  opacity: 0;
-  transform: translateY(30px);
-}
-
-.play-card.on {
-  opacity: 1;
-  transform: translateY(0);
-  border-color: var(--orange);
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 212, 255, 0.1));
 }
 
 .play-card:hover {
@@ -125,9 +116,8 @@ defineEmits(['open-game', 'open-tug-of-war'])
 .play-title {
   font-family: var(--orb);
   font-size: 22px;
-  color: var(--blue);
+  color: #fff;
   letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
 }
 
 .play-sub {

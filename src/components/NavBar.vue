@@ -1,68 +1,36 @@
 <template>
-  <nav>
-    <div class="nav-id">
-      <div class="nav-badge">MM</div>
-      <div class="nav-name">MEZANUR MARUF</div>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <span>{{ ui.name[language] }}</span>
+      </a>
+      <nav :class="{ open }" id="nav-links">
+        <a v-for="(label, id) in ui.nav" :key="id" :href="'#' + id" @click="open = false">{{ label[language] }}</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="tool" :lang="language === 'en' ? 'ar' : 'en'" @click="setLanguage(language === 'en' ? 'ar' : 'en')">
+          {{ ui.otherLang[language] }}
+        </button>
+        <button type="button" class="tool icon" :aria-label="ui.theme[language]" :aria-pressed="isDark" @click="toggleTheme">
+          <svg v-if="isDark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" /></svg>
+          <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z" /></svg>
+        </button>
+        <button type="button" class="tool icon menu" aria-label="Menu" aria-controls="nav-links" :aria-expanded="open" @click="open = !open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path v-if="open" d="M6 6l12 12M18 6L6 18" /><path v-else d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
     </div>
-    <ul class="nav-links">
-      <li><a href="#profile">{{ language === 'en' ? 'Profile' : 'الملف الشخصي' }}</a></li>
-      <li><a href="#capabilities">{{ language === 'en' ? 'Skills' : 'المهارات' }}</a></li>
-      <li><a href="#experience">{{ language === 'en' ? 'Experience' : 'الخبرة' }}</a></li>
-      <li><a href="#products">{{ language === 'en' ? 'Products' : 'المنتجات' }}</a></li>
-      <li><a href="#projects">{{ language === 'en' ? 'Projects' : 'المشاريع' }}</a></li>
-      <li><a href="#contact">{{ language === 'en' ? 'Connect' : 'تواصل معي' }}</a></li>
-    </ul>
-    <div class="nav-right">
-      <div class="nav-status">{{ language === 'en' ? 'ONLINE' : 'متواجد' }} // {{ language === 'en' ? 'RIYADH KSA' : 'الرياض، السعودية' }}</div>
-      <button class="lang-toggle" @click="toggleLanguage" :title="language === 'en' ? 'Switch to Arabic' : 'الانتقال إلى الإنجليزية'" aria-label="Toggle language">
-        {{ language === 'en' ? 'AR' : 'EN' }}
-      </button>
-      <button class="theme-toggle" @click="toggleTheme" :title="isDark ? (language === 'en' ? 'Switch to light mode' : 'التبديل إلى الوضع الفاتح') : (language === 'en' ? 'Switch to dark mode' : 'التبديل إلى الوضع الداكن')" aria-label="Toggle theme">
-        <!-- Sun icon (shown in dark mode) -->
-        <svg v-if="isDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <!-- Moon icon (shown in light mode) -->
-        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-    </div>
-  </nav>
+  </header>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
+import { useTheme } from '../composables/useTheme'
+import { ui } from '../content/profile.js'
 
 const { language, setLanguage } = useLanguage()
-const isDark = ref(false)
-
-function applyTheme(dark) {
-  isDark.value = dark
-  document.documentElement.classList.toggle('dark', dark)
-  localStorage.setItem('theme', dark ? 'dark' : 'light')
-}
-
-function toggleTheme() {
-  applyTheme(!isDark.value)
-}
-
-function toggleLanguage() {
-  setLanguage(language.value === 'en' ? 'ar' : 'en')
-}
-
-onMounted(() => {
-  const saved = localStorage.getItem('theme')
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  applyTheme(saved === 'dark' || (!saved && prefersDark))
-})
+const { isDark, toggleTheme } = useTheme()
+const open = ref(false)
 </script>
