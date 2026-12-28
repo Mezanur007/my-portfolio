@@ -2,6 +2,7 @@
 // so search engines and link previews read real content without running JavaScript.
 import { readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { render, seo, site, about, skills } from '../dist-ssr/entry-server.mjs'
+import { writePages } from './pages.mjs'
 
 const template = readFileSync('dist/index.html', 'utf8')
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -61,11 +62,13 @@ for (const lang of ['en', 'ar']) {
   writeFileSync(lang === 'ar' ? 'dist/ar.html' : 'dist/index.html', html)
 }
 
+const pages = writePages()
 const alternates = Object.entries(seo).map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${site}${p.path}"/>`).join('')
 const today = new Date().toISOString().slice(0, 10)
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${Object.values(seo).map(p => `  <url><loc>${site}${p.path}</loc><lastmod>${today}</lastmod>${alternates}</url>`).join('\n')}
+${pages.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `)
 rmSync('dist-ssr', { recursive: true, force: true })

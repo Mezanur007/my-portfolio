@@ -280,3 +280,22 @@ html[lang='ar'] .contact h2 { letter-spacing: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* blog and case study pages */
+.page-links { display: flex; gap: 18px; margin-inline-start: auto; }
+.page-links a { color: var(--muted); text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.page-links + .nav-tools { margin-inline-start: 0; }
+a.tool { text-decoration: none; color: var(--ink); }
+.page-title { font-size: clamp(2.2rem, 6vw, 3.6rem); width: fit-content; padding-bottom: 6px; }
+.page-title + .lead { margin-bottom: 36px; }
+.post h2 { font-size: 1.2rem; margin-block: 4px 8px; }
+.prose { max-width: 720px; margin-inline: auto; }
+.prose h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); margin-block: 18px 12px; }
+.prose h2 { font-size: 1.35rem; margin-block: 34px 8px; }
+.prose p { margin-top: 14px; }
+.prose ol { list-style: decimal; padding-inline-start: 24px; margin-top: 14px; }
+.prose li { margin-top: 6px; }
+.back { font-size: .9rem; }
+.draft { display: inline-block; font-size: .8rem; color: var(--violet); border: 1px dashed var(--violet); border-radius: 8px; padding: 1px 10px; margin-inline-start: 12px; }
+.todo { border: 1px dashed var(--violet); border-radius: 10px; padding: 10px 14px; color: var(--violet); }
+@media (max-width: 640px) { .page-links { gap: 10px; } .page-links a { font-size: .8rem; } }

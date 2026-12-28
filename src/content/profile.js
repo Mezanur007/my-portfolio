@@ -242,3 +242,5 @@ export const seo = {
     description: 'ميزانور معروف، الشريك المؤسس والمدير التقني في B-IT بالرياض. يبني أنظمة ERP وCRM ومنصات SaaS وحلول الذكاء الاصطناعي: BITEX وSEER وSeller SA',
   },
 }
+
+export const sectionNames = { blog: t('Blog', 'المدونة'), 'case-studies': t('Case studies', 'دراسات حالة') }

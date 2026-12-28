@@ -17,6 +17,9 @@ Personal portfolio of Mezanur Maruf, live at maruf.b-it.co. Vue 3 + Vite, no rou
 ## SEO
 `npm run build` also prerenders `/` (English) and `/ar` (Arabic) and writes `sitemap.xml` (`scripts/prerender.mjs`). Titles and descriptions are `seo` in `profile.js`. Code used by components must not touch `window` or `document` during render.
 
+## Blog and case studies
+Text is in `src/content/articles.js`; `scripts/pages.mjs` writes the pages at build time (not in `npm run dev`). Articles with `draft: true` stay off the site. The repository is public, so unpublished drafts belong in `src/content/drafts.local.json` (git ignores it). `DRAFTS=1 npm run build && npm run preview` shows them locally.
+
 ## Content rules
 - Name own products only; describe client work without client names
 - Never name SmartCordinator
