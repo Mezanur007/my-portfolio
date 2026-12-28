@@ -10,6 +10,7 @@
     <WorkSection />
     <WritingSection />
     <ExperienceSection />
+    <FaqSection />
   </main>
   <ContactSection />
 </template>
@@ -20,6 +21,7 @@ import { useLanguage } from './composables/useLanguage'
 import { ui } from './content/profile.js'
 import CommandMenu from './components/CommandMenu.vue'
 import StackSection from './components/StackSection.vue'
+import FaqSection from './components/FaqSection.vue'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'

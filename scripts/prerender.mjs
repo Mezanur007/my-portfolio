@@ -1,8 +1,9 @@
 // Puts the rendered page into dist/index.html and writes dist/ar.html and the sitemap,
 // so search engines and link previews read real content without running JavaScript.
 import { readFileSync, writeFileSync, rmSync } from 'node:fs'
-import { render, seo, site, about, skills } from '../dist-ssr/entry-server.mjs'
+import { render, seo, site, about, skills, faq, products, links } from '../dist-ssr/entry-server.mjs'
 import { writePages } from './pages.mjs'
+import { articles, sections } from '../src/content/articles.js'
 
 const template = readFileSync('dist/index.html', 'utf8')
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -32,6 +33,7 @@ function structuredData(lang) {
       { '@type': 'ProfilePage', '@id': `${site}${page.path}#page`, url: `${site}${page.path}`, name: page.title, inLanguage: lang, mainEntity: { '@id': `${site}/#person` } },
       { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Mezanur Maruf' },
       person,
+      { '@type': 'FAQPage', '@id': `${site}${page.path}#answers`, inLanguage: lang, mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })) },
     ],
   }).replace(/</g, '\\u003c')
 }
@@ -70,6 +72,27 @@ writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${Object.values(seo).map(p => `  <url><loc>${site}${p.path}</loc><lastmod>${today}</lastmod>${alternates}</url>`).join('\n')}
 ${pages.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
+`)
+// llms.txt: a plain summary for AI assistants, built from the same content as the site
+const published = articles.filter(a => !a.draft)
+writeFileSync('dist/llms.txt', `# Mezanur Rahman Maruf
+
+> ${seo.en.description}
+
+## Answers
+${faq.map(f => `### ${f.q.en}\n${f.a.en}`).join('\n\n')}
+
+## Products
+${products.map(p => `- ${p.url ? `[${p.name}](${p.url})` : p.name}: ${p.text.en}`).join('\n')}
+${Object.entries(sections).map(([id, s]) => `
+## ${s.title.en}
+${published.filter(a => a.section === id).map(a => `- [${a.title.en}](${site}/${id}/${a.slug}/): ${a.summary.en}`).join('\n')}`).join('\n')}
+
+## Profiles
+- [Website](${site}/) and [Arabic version](${site}/ar)
+- [LinkedIn](${links.linkedin})
+- [GitHub](${links.github})
+- Email: ${links.email}
 `)
 rmSync('dist-ssr', { recursive: true, force: true })
 console.log('prerendered: dist/index.html, dist/ar.html, dist/sitemap.xml')

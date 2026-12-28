@@ -299,3 +299,10 @@ a.tool { text-decoration: none; color: var(--ink); }
 .draft { display: inline-block; font-size: .8rem; color: var(--violet); border: 1px dashed var(--violet); border-radius: 8px; padding: 1px 10px; margin-inline-start: 12px; }
 .todo { border: 1px dashed var(--violet); border-radius: 10px; padding: 10px 14px; color: var(--violet); }
 @media (max-width: 640px) { .page-links { gap: 10px; } .page-links a { font-size: .8rem; } }
+
+/* quick answers */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.faq .card { padding: 20px; }
+.faq h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.faq p { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .faq { grid-template-columns: 1fr; } }

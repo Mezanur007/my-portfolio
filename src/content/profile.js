@@ -244,3 +244,28 @@ export const seo = {
 }
 
 export const sectionNames = { blog: t('Blog', 'المدونة'), 'case-studies': t('Case studies', 'دراسات حالة') }
+
+// Direct answers for visitors, search engines and AI assistants.
+export const faqTitle = t('Quick answers', 'إجابات سريعة')
+export const faq = [
+  {
+    q: t('Who is Mezanur Rahman Maruf?', 'من ميزانور معروف؟'),
+    a: t('Mezanur Rahman Maruf, also known as Mezanur Maruf, is the Co-Founder and CTO of BI Technology, a software and AI company in Riyadh, Saudi Arabia.', 'ميزانور معروف (Mezanur Rahman Maruf): الشريك المؤسس والمدير التقني في B-IT، شركة برمجيات وذكاء اصطناعي في الرياض بالمملكة العربية السعودية.'),
+  },
+  {
+    q: t('What does Mezanur Maruf build?', 'ما المنتجات التي يعمل عليها ميزانور معروف؟'),
+    a: t('BITEX (ERP), SEER (CRM), Seller SA (ordering and point of sale for cafés) and SILA (an internal sales lead tracker), along with AI agents and business software.', 'BITEX (نظام ERP)، وSEER (نظام CRM)، وSeller SA (طلبات ونقاط بيع للمقاهي)، وSILA (أداة داخلية لمتابعة العملاء المحتملين)، إضافة إلى وكلاء الذكاء الاصطناعي وبرمجيات الأعمال.'),
+  },
+  {
+    q: t('What topics does Mezanur Maruf write about?', 'ما المواضيع التي يكتب عنها ميزانور معروف؟'),
+    a: t('AI, ERP and business software in plain language: what works, what fails and what to ask before spending money. The articles and case studies are on maruf.b-it.co.', 'الذكاء الاصطناعي وأنظمة ERP وبرمجيات الأعمال بلغة بسيطة: ما ينجح، وما يفشل، وما ينبغي السؤال عنه قبل الدفع. المقالات ودراسات الحالة منشورة على maruf.b-it.co.'),
+  },
+  {
+    q: t('What is Mezanur Maruf’s background?', 'ما خلفية ميزانور معروف؟'),
+    a: t('A BSc in Computer Science from Bangladesh University of Business & Technology, then work in network security, project management, technical project management and operations before co-founding BI Technology in 2025.', 'بكالوريوس علوم الحاسوب من جامعة بنغلاديش للأعمال والتكنولوجيا، ثم العمل في أمن الشبكات وإدارة المشاريع والإدارة التقنية للمشاريع والعمليات، قبل المشاركة في تأسيس B-IT عام 2025.'),
+  },
+  {
+    q: t('How can I contact Mezanur Maruf?', 'كيف يمكن التواصل مع ميزانور معروف؟'),
+    a: t('By email at maruf@b-it.co, or on LinkedIn at linkedin.com/in/mezanur-rahman-maruf.', 'عبر البريد maruf@b-it.co أو على LinkedIn: linkedin.com/in/mezanur-rahman-maruf'),
+  },
+]
