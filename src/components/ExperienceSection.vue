@@ -1,15 +1,9 @@
 <template>
   <section id="experience" class="wrap sec">
     <h2 class="sec-title"><span dir="ltr">06</span>{{ ui.headings.experience[language] }}</h2>
-    <p class="prompt" dir="ltr">$ git log --graph career</p>
-    <ol class="git">
+    <ol class="timeline">
       <li v-for="(job, i) in experience" :key="job.from + job.role.en + (job.org?.en ?? '')" :class="{ head: !job.to, branch: isBreak(job) }">
         <div class="glass commit">
-          <p class="refs" dir="ltr">
-            <code>{{ hash(job, i) }}</code>
-            <span v-if="!job.to" class="ref">HEAD → main</span>
-            <span v-if="isBreak(job)" class="ref alt">recharge</span>
-          </p>
           <div class="commit-row">
             <h3>{{ job.role[language] }}<span v-if="job.org" class="at"> · {{ job.org[language] }}</span></h3>
             <p class="kind">{{ period(job, language) }} · {{ duration(job, language) }}</p>
@@ -20,7 +14,6 @@
       </li>
       <li class="root">
         <div class="glass commit">
-          <p class="refs" dir="ltr"><code>0000001</code><span class="ref">init</span></p>
           <div class="commit-row"><h3>{{ education.degree[language] }}</h3><p class="kind"><bdi>{{ education.years }}</bdi></p></div>
           <p class="muted">{{ education.school[language] }}</p>
         </div>
@@ -43,6 +36,4 @@ import { ui, experience, education, skills, period, duration } from '../content/
 
 const { language } = useLanguage()
 const isBreak = job => job.role.en === 'Career break'
-// a short, stable id per role, styled like a commit hash
-const hash = (job, i) => [...(job.from + job.role.en + i)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(8, '0').slice(-7)
 </script>

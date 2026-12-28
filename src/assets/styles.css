@@ -198,28 +198,22 @@ html[dir='rtl'] .stack-line { text-align: right; }
 .repo-name svg { flex: none; }
 html[dir='rtl'] .repo-name { justify-content: flex-end; }
 
-/* career as a git graph */
+/* career timeline */
 .prompt { font: .86rem var(--mono); color: var(--teal); margin-bottom: 18px; }
 html[dir='rtl'] .prompt { text-align: right; }
-.git li { position: relative; padding-inline-start: 56px; padding-bottom: 14px; }
-.git li::before { content: ''; position: absolute; inset-inline-start: 13px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--accent), var(--violet)); }
-.git li:first-child::before { top: 26px; }
-.git li:last-child::before { bottom: auto; height: 26px; }
-.git li::after { content: ''; position: absolute; inset-inline-start: 7px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-.git li.head::after { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 16px var(--teal); }
-.git li.branch::after { inset-inline-start: 29px; border-color: var(--violet); }
-.git li.branch { padding-inline-start: 72px; }
-.git li.branch .commit { border-style: dashed; }
+.timeline li { position: relative; padding-inline-start: 56px; padding-bottom: 14px; }
+.timeline li::before { content: ''; position: absolute; inset-inline-start: 13px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--accent), var(--violet)); }
+.timeline li:first-child::before { top: 26px; }
+.timeline li:last-child::before { bottom: auto; height: 26px; }
+.timeline li::after { content: ''; position: absolute; inset-inline-start: 7px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.timeline li.head::after { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 16px var(--teal); }
+.timeline li.branch::after { inset-inline-start: 29px; border-color: var(--violet); }
+.timeline li.branch { padding-inline-start: 72px; }
+.timeline li.branch .commit { border-style: dashed; }
 .commit { padding: 14px 20px; }
 .commit-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
 .commit h3 { font-size: 1.1rem; }
 .at { color: var(--muted); font-weight: 400; }
-.refs { display: flex; flex-wrap: wrap; gap: 10px; font: .76rem var(--mono); color: #d9a441; margin-bottom: 4px; }
-html.dark .refs { color: #f2c46d; }
-html:not(.dark) .refs { color: #8a5a00; }
-html[dir='rtl'] .refs { justify-content: flex-end; }
-.ref { color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 50%, transparent); border-radius: 6px; padding: 0 7px; }
-.ref.alt { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 50%, transparent); }
 
 .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .skills .card { padding: 20px; }
@@ -273,8 +267,8 @@ html[lang='ar'] .contact h2 { letter-spacing: 0; }
   .f0 { left: -10px; } .f1 { right: -10px; } .f2 { left: -6px; }
   .orbit { inset: -16px; }
   .sec { padding-block: 44px; }
-  .git li { padding-inline-start: 40px; }
-  .git li.branch { padding-inline-start: 56px; }
+  .timeline li { padding-inline-start: 40px; }
+  .timeline li.branch { padding-inline-start: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
