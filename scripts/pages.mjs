@@ -70,9 +70,14 @@ const block = b => typeof b === 'string'
 
 // photos open in a <dialog>; videos load and play only when tapped
 function lifeMain(lang) {
-  const photo = p => `<button type="button" class="shot" data-full="/life/${p.file}.webp"><img src="/life/${p.file}-s.webp" width="${p.w}" height="${p.h}" alt="${esc(p.text[lang])}" loading="lazy" decoding="async"><span>${esc(p.text[lang])}</span></button>`
-  const clip = p => `<figure class="clip"><div class="shot"><video controls muted playsinline preload="none" width="${p.w}" height="${p.h}" poster="/life/${p.file}-s.webp" src="/life/${p.file}.mp4" aria-label="${esc(p.text[lang])}"></video></div><figcaption>${esc(p.text[lang])}</figcaption></figure>`
-  const groups = gallery.map(g => `<section class="life-group" id="${g.id}"><h2>${g.title[lang]}</h2><div class="masonry">${g.items.map(p => p.video ? clip(p) : photo(p)).join('')}</div></section>`).join('')
+  const tile = p => {
+    const r = +(p.w / p.h).toFixed(4), text = esc(p.text[lang])
+    const media = p.video
+      ? `<div class="shot"><video controls muted playsinline preload="none" poster="/life/${p.file}-s.webp" src="/life/${p.file}.mp4" aria-label="${text}"></video></div>`
+      : `<button type="button" class="shot" data-full="/life/${p.file}.webp"><img src="/life/${p.file}-s.webp" width="${p.w}" height="${p.h}" alt="${text}" loading="lazy" decoding="async"></button>`
+    return `<figure class="tile${r > .8 ? ' wide' : ''}" style="--r:${r}">${media}<figcaption>${text}</figcaption></figure>`
+  }
+  const groups = gallery.map(g => `<section class="life-group" id="${g.id}"><h2>${g.title[lang]}</h2><div class="row">${g.items.map(tile).join('')}</div></section>`).join('')
   return `<h1 class="page-title grad">${life.title[lang]}</h1><p class="lead muted">${life.intro[lang]}</p>${groups}
 <dialog class="lightbox"><img alt=""><p></p><button type="button">${life.close[lang]}</button></dialog>
 <script>
