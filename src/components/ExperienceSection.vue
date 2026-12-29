@@ -1,6 +1,6 @@
 <template>
   <section id="experience" class="wrap sec">
-    <h2 class="sec-title"><span dir="ltr">07</span>{{ ui.headings.experience[language] }}</h2>
+    <h2 class="sec-title"><span dir="ltr">06</span>{{ ui.headings.experience[language] }}</h2>
     <ol class="timeline">
       <li v-for="(job, i) in experience" :key="job.from + job.role.en + (job.org?.en ?? '')" :class="{ head: !job.to, branch: isBreak(job) }">
         <div class="glass commit">
@@ -20,7 +20,7 @@
       </li>
     </ol>
 
-    <h2 id="skills" class="sec-title sub"><span dir="ltr">08</span>{{ ui.headings.skills[language] }}</h2>
+    <h2 id="skills" class="sec-title sub"><span dir="ltr">07</span>{{ ui.headings.skills[language] }}</h2>
     <dl class="skills">
       <div v-for="s in skills" :key="s.group.en" class="glass card">
         <dt>{{ s.group[language] }}</dt>

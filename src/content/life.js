@@ -38,4 +38,3 @@ export const gallery = [
 
 // six photos shown on the home page
 const all = gallery.flatMap(g => g.items)
-export const teaser = ['talk', 'food-court', 'learning-loop', 'lunch-table', 'seafront', 'red-sea'].map(f => all.find(i => i.file === f))
