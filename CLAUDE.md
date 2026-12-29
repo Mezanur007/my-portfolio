@@ -28,3 +28,8 @@ Text is in `src/content/articles.js`; `scripts/pages.mjs` writes the pages at bu
 
 ## Deployment
 Vercel. Pushing to `main` deploys to production; other branches get preview links.
+
+## Life gallery
+- Content in `src/content/life.js`, files in `public/life/`, page built by `scripts/pages.mjs`
+- Show only the owner's team, events and journeys. No clients, partners, guests or women colleagues without their permission, and no screens with internal data
+- Strip metadata from every photo and video before adding it (this repository is public)

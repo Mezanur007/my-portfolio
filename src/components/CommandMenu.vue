@@ -14,6 +14,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 import { ui, tech, links, cv, products } from '../content/profile.js'
+import { life } from '../content/life.js'
 
 const { language } = useLanguage()
 const box = ref(null), field = ref(null), q = ref(''), at = ref(0)
@@ -25,6 +26,7 @@ const items = computed(() => [
   { label: ui.email[language.value], href: 'mailto:' + links.email, hint: links.email },
   { label: 'LinkedIn', href: links.linkedin, hint: 'linkedin.com' },
   { label: 'GitHub', href: links.github, hint: 'github.com' },
+  { label: life.title[language.value], href: (language.value === 'ar' ? '/ar' : '') + '/life/', hint: '/life' },
   { label: ui.play[language.value], href: '/play', hint: '/play' },
 ])
 const found = computed(() => items.value.filter(i => (i.label + i.hint).toLowerCase().includes(q.value.toLowerCase())))

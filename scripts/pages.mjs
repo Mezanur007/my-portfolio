@@ -1,7 +1,8 @@
-// Writes /blog and /case-studies (and /ar/...) as plain static pages.
+// Writes /blog, /case-studies and /life (and /ar/...) as plain static pages.
 // DRAFTS=1 npm run build includes drafts, marked noindex, for reading locally.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { articles, sections, visible } from '../src/content/articles.js'
+import { life, gallery } from '../src/content/life.js'
 
 const SITE = 'https://maruf.b-it.co'
 const drafts = process.env.DRAFTS === '1'
@@ -28,6 +29,7 @@ function page({ lang, path, title, description, main, data, noindex }) {
   const otherPath = lang === 'en' ? `/ar${path}` : path.slice(3)
   const links = Object.entries(sections).filter(([id]) => visible(drafts).some(a => a.section === id))
     .map(([id, s]) => `<a href="${href(lang, id)}">${s.title[lang]}</a>`).join('')
+    + `<a href="${href(lang, 'life')}">${life.title[lang]}</a>`
   return `<!doctype html>
 <html lang="${lang}"${lang === 'ar' ? ' dir="rtl" class="rtl"' : ''}>
 <head>
@@ -66,6 +68,22 @@ const block = b => typeof b === 'string'
   ? `<p${/^\[/.test(b) ? ' class="todo"' : ''}>${esc(b)}</p>`
   : b.h ? `<h2>${esc(b.h)}</h2>` : `<ol>${b.list.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`
 
+// photos open in a <dialog>; videos load and play only when tapped
+function lifeMain(lang) {
+  const photo = p => `<button type="button" class="shot" data-full="/life/${p.file}.webp"><img src="/life/${p.file}-s.webp" width="${p.w}" height="${p.h}" alt="${esc(p.text[lang])}" loading="lazy" decoding="async"><span>${esc(p.text[lang])}</span></button>`
+  const clip = p => `<figure class="clip"><div class="shot"><video controls muted playsinline preload="none" width="${p.w}" height="${p.h}" poster="/life/${p.file}-s.webp" src="/life/${p.file}.mp4" aria-label="${esc(p.text[lang])}"></video></div><figcaption>${esc(p.text[lang])}</figcaption></figure>`
+  const groups = gallery.map(g => `<section class="life-group" id="${g.id}"><h2>${g.title[lang]}</h2><div class="masonry">${g.items.map(p => p.video ? clip(p) : photo(p)).join('')}</div></section>`).join('')
+  return `<h1 class="page-title grad">${life.title[lang]}</h1><p class="lead muted">${life.intro[lang]}</p>${groups}
+<dialog class="lightbox"><img alt=""><p></p><button type="button">${life.close[lang]}</button></dialog>
+<script>
+const box = document.querySelector('.lightbox'), big = box.querySelector('img')
+document.querySelectorAll('[data-full]').forEach(b => b.onclick = () => {
+  big.src = b.dataset.full; big.alt = box.querySelector('p').textContent = b.querySelector('img').alt; box.showModal()
+})
+box.onclick = e => { if (e.target !== big) box.close() }
+</script>`
+}
+
 export function writePages() {
   const urls = []
   const list = visible(drafts)
@@ -97,6 +115,11 @@ export function writePages() {
         if (!a.draft) urls.push(SITE + path)
       }
     }
+  }
+  for (const lang of ['en', 'ar']) {
+    const path = href(lang, 'life')
+    write(path, page({ lang, path, title: `${life.title[lang]} | ${ui[lang].name}`, description: life.intro[lang], main: lifeMain(lang) }))
+    urls.push(SITE + path)
   }
   return urls
 }

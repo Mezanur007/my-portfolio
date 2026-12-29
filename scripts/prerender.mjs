@@ -92,6 +92,7 @@ ${published.filter(a => a.section === id).map(a => `- [${a.title.en}](${site}/${
 - [Website](${site}/) and [Arabic version](${site}/ar)
 - [LinkedIn](${links.linkedin})
 - [GitHub](${links.github})
+- [Life](${site}/life/): photos from events, team meetings and outings
 - Email: ${links.email}
 `)
 rmSync('dist-ssr', { recursive: true, force: true })
